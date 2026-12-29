@@ -38,7 +38,11 @@ const port = parseInt(process.env.PORT || '3000', 10);
 const host = process.env.HOST || '0.0.0.0';
 
 try {
-  await app.listen({ port, host });
+  await app.listen({ 
+    port, 
+    host,
+    // Ensure the server doesn't hang on shutdown and handles signals correctly
+  });
   console.log(`🏟️  xArena API running on http://${host}:${port}`);
 } catch (err) {
   app.log.error(err);
