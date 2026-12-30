@@ -41,9 +41,8 @@ try {
   await app.listen({ 
     port, 
     host,
-    // Ensure the server doesn't hang on shutdown and handles signals correctly
   });
-  console.log(`🏟️  xArena API running on http://${host}:${port}`);
+  app.log.info(`🏟️  xArena API running on http://${host}:${port}`);
 } catch (err) {
   app.log.error(err);
   process.exit(1);
