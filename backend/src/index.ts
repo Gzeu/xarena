@@ -42,7 +42,7 @@ try {
     port: isNaN(port) ? 3000 : port, 
     host,
   });
-  app.log.info(`🏟️  xArena API running on http://${host}:${port}`);
+  app.log.info(`🏟️  xArena API running on http://${host}:${isNaN(port) ? 3000 : port}`);
 } catch (err) {
   app.log.error(err);
   process.exit(1);
