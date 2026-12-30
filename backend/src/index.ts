@@ -39,7 +39,7 @@ const host = process.env.HOST || '0.0.0.0';
 
 try {
   await app.listen({ 
-    port, 
+    port: isNaN(port) ? 3000 : port, 
     host,
   });
   app.log.info(`🏟️  xArena API running on http://${host}:${port}`);
