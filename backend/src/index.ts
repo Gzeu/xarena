@@ -36,13 +36,14 @@ app.get('/', async () => ({
 // Start
 const port = parseInt(process.env.PORT || '3000', 10);
 const host = process.env.HOST || '0.0.0.0';
+const finalPort = isNaN(port) ? 3000 : port;
 
 try {
   await app.listen({ 
-    port: isNaN(port) ? 3000 : port, 
+    port: finalPort, 
     host,
   });
-  app.log.info(`🏟️  xArena API running on http://${host}:${isNaN(port) ? 3000 : port}`);
+  app.log.info(`🏟️  xArena API running on http://${host}:${finalPort}`);
 } catch (err) {
   app.log.error(err);
   process.exit(1);
